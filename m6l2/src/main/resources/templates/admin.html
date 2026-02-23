@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h1>Panel de Administración</h1>
+
+<p>Bienvenido, <span th:text="${#authentication.name}">Usuario</span></p>
+
+<!-- Only visible to ADMIN -->
+<div sec:authorize="hasRole('ADMIN')">
+    <p>Este contenido es solo para administradores.</p>
+</div>
+
+<a th:href="@{/logout}">Cerrar sesión</a>
+
+</body>
+</html>
