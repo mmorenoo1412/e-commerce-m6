@@ -8,7 +8,7 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private final String SECRET_KEY = "mi_secreto_super_seguro"; // cambiar en producción
+    private final String SECRET_KEY = "mi_secreto_super_seguro";
     private final long EXPIRATION = 1000 * 60 * 60; // 1 hora
 
     public String generateToken(String username) {

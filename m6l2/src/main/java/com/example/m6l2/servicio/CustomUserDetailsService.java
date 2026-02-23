@@ -22,7 +22,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         return User.builder()
                 .username(usuario.getUsername())
                 .password(usuario.getPassword())
-                .roles(usuario.getRol().replace("ROLE_", "")) // remove ROLE_ prefix for Spring
+                .roles(usuario.getRol().replace("ROLE_", ""))
                 .build();
     }
 }

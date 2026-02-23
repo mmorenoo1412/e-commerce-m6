@@ -15,6 +15,6 @@ public class ClienteRestController {
     public String listarDesdeApi(Model model) {
         Producto[] productos = restTemplate.getForObject("http://localhost:8080/api/productos", Producto[].class);
         model.addAttribute("productos", productos);
-        return "productos_api"; // crea productos_api.html en templates
+        return "productos_api"; 
     }
 }

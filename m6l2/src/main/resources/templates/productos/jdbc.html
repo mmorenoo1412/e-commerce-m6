@@ -1,18 +1,36 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Productos JDBC</title>
 </head>
 <body>
-<p>Bienvenido, <span th:text="${#authentication.name}"></span></p>
+
 
 <li sec:authorize="hasRole('ADMIN')">
     <a th:href="@{/admin/panel}">Panel Admin</a>
 </li>
 
-<h1 th:text="${titulo}"></h1>
+<!-- LOGIN / LOGOUT -->
+<div style="margin-bottom: 20px;">
+    <span sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Login</a>
+    </span>
+    <span sec:authorize="isAuthenticated()">
+        Bienvenido, <span th:text="${#authentication.name}"></span> |
+        <a th:href="@{/logout}">Logout</a>
+    </span>
+</div>
+
+<!-- Admin Panel Link -->
+<ul>
+    <li sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin/panel}">Panel Admin</a>
+    </li>
+</ul>
+
+<h1>Lista de Productos (JDBC)</h1>
 
 <a th:href="@{/productos/jpa}">Ir a JPA</a>
 
@@ -22,7 +40,6 @@
         <th>Nombre</th>
         <th>Precio</th>
     </tr>
-
     <tr th:each="producto : ${productos}">
         <td th:text="${producto.id}"></td>
         <td th:text="${producto.nombre}"></td>

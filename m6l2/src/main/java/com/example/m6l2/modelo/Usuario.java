@@ -13,7 +13,7 @@ public class Usuario {
 
     private String username;
     private String password;
-    private String rol; // ROLE_USER or ROLE_ADMIN
+    private String rol;
 	public String getUsername() {
 		// TODO Auto-generated method stub
 		return username;
@@ -27,5 +27,4 @@ public class Usuario {
 		return rol;
 	}
 
-    // getters y setters
 }

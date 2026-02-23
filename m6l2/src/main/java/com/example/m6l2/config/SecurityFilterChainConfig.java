@@ -35,6 +35,7 @@ public class SecurityFilterChainConfig {
             .formLogin(form -> form
                 .loginPage("/login")
                 .permitAll()
+                .defaultSuccessUrl("/", true)
             )
             .logout(logout -> logout.permitAll());
 
@@ -46,7 +47,6 @@ public class SecurityFilterChainConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Let Spring Security build AuthenticationManager automatically
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
